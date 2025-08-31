@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comet Animation</title>
+<style>
+body {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: rgb(0, 0, 75);
+  overflow: hidden;
+}
+
+#container {
+  position: relative;
+}
+
+#cometAnimation {
+  position: relative;
+  z-index: 2;
+}
+
+#fire {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 1000px;
+  height: 300px;
+  z-index: 0;
+}
+
+#red, #orange, #yellow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 70% 30% 30% 70% / 50% 50% 50% 50%;
+  z-index: 0;
+}
+
+#red {
+  width: 1000px;
+  height: 300px;
+  background: rgba(255, 0, 0, 1);
+  animation: flicker 5s ease infinite;
+}
+#orange {
+  width: 800px;
+  height: 240px;
+  background: rgba(255, 179, 0, 1);
+  animation: flicker 5s ease infinite;
+}
+#yellow {
+  width: 500px;
+  height: 150px;
+  background: rgba(255, 217, 0, 1);
+  animation: flicker 5s ease infinite;
+}
+
+#rock {
+  background-color: rgb(106, 106, 106);
+  width: 300px;
+  height: 300px;
+  border-radius: 150px;
+  position: relative;
+  left: 72%;
+  z-index:1;
+}
+
+.crator {
+  width: 50px;
+  height: 50px;
+  border-radius: 25px;
+  background-color: rgba(45, 45, 45, 0.4);
+  position: absolute;
+}
+
+#codeCometText {
+  font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+  width: fit-content;
+  font-size: 10em;
+  color: white;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 1;
+  z-index: 1;
+  white-space: nowrap;
+}
+
+@keyframes flicker {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+    filter: blur(4px);
+  }
+  25% {
+    transform: translate(-50%, -50%) scale(1.05);
+    opacity: 0.9;
+    filter: blur(6px);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(0.95);
+    opacity: 1;
+    filter: blur(5px);
+  }
+  75% {
+    transform: translate(-50%, -50%) scale(1.05);
+    opacity: 0.85;
+    filter: blur(7px);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+    filter: blur(4px);
+  }
+}
+
+@keyframes flyAway {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(150vw);
+  }
+}
+</style>
+</head>
+<body>
+<div id="container">
+  <div id="codeCometText">Code Comet</div>
+  <div id="cometAnimation">
+    <div id="fire">
+      <div id="rock">
+        <span class="crator" style="top: 50px; left: 60px;"></span>
+        <span class="crator" style="top: 50px; left: 160px;"></span>
+        <span class="crator" style="top: 150px; left: 170px;"></span>
+        <span class="crator" style="top: 180px; left: 80px;"></span>
+      </div>
+      <div id="red"></div>
+      <div id="orange"></div>
+      <div id="yellow"></div>
+    </div>
+  </div>
+</div>
+<script>
+setTimeout(() => {
+  let comet = document.getElementById("cometAnimation");
+  comet.style.animation = "flyAway 3s linear forwards";
+}, 10000);
+</script>
+</body>
+</html>
